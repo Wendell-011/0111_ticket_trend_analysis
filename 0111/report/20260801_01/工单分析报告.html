@@ -1,0 +1,284 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>工单分析报告</title>
+    <style>
+      body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 24px auto; padding: 0 16px; line-height: 1.7; color: #222; }
+      h1,h2,h3,h4 { color: #1f4e79; margin-top: 1.2em; }
+      h1 { border-bottom: 2px solid #1f4e79; padding-bottom: 0.3em; }
+      table { margin: 1em 0; font-size: 14px; }
+      th { background: #eef4fb; }
+      blockquote { margin: 1em 0; }
+      img { border: 1px solid #eee; border-radius: 6px; margin: 0.5em 0; }
+      code { background: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+    </style>
+    </head><body><h1>工单数据分析报告</h1>
+<br/>
+<h2>⚠️ 一、未解决工单汇总（优先级排序）</h2>
+<br/>
+<blockquote style='border-left:4px solid #ccc;padding:0.5em 1em;color:#555;background:#f9f9f9;'>以下工单按 <strong>处理时长从长到短</strong>、<strong>优先级从高到低</strong> 排序</blockquote>
+<br/>
+<h3>待处理工单列表（共 8 条）</h3>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>序号</th><th>工单ID</th><th>分类</th><th>优先级</th><th>处理时长(h)</th><th>满意度</th><th>问题描述</th></tr></thead><tbody>
+<tr><td>1</td><td>T031</td><td>退款退货</td><td>高</td><td>120</td><td>1/5</td><td>退货快递费我垫付了 说好了退给我 到现在没退</td></tr>
+<tr><td>2</td><td>T047</td><td>退款退货</td><td>高</td><td>96</td><td>1/5</td><td>退了一个星期了 退款还在处理中 你们是不是不想退</td></tr>
+<tr><td>3</td><td>T042</td><td>退款退货</td><td>高</td><td>72</td><td>1/5</td><td>退货运费垫付了28块 你们说要报销的 什么时候给</td></tr>
+<tr><td>4</td><td>T033</td><td>物流查询</td><td>中</td><td>48</td><td>2/5</td><td>快递显示异常 联系快递员也不接电话</td></tr>
+<tr><td>5</td><td>T019</td><td>物流查询</td><td>高</td><td>36</td><td>1/5</td><td>包裹被退回了 我没让退啊</td></tr>
+<tr><td>6</td><td>T039</td><td>退款退货</td><td>高</td><td>36</td><td>1/5</td><td>商品还没收到就已经自动确认收货了 我要退款</td></tr>
+<tr><td>7</td><td>T036</td><td>退款退货</td><td>高</td><td>24</td><td>1/5</td><td>七天无理由退货 你们不给退 凭什么</td></tr>
+<tr><td>8</td><td>T046</td><td>支付问题</td><td>高</td><td>6</td><td>1/5</td><td>又出现重复扣款了 上个月也有过</td></tr>
+</tbody></table>
+<br/>
+<p><strong>紧急程度分析：</strong></p>
+<ul><li>🚨 超 72 小时未处理工单：<strong>3</strong> 条</li><li>🔥 高优先级未解决工单：<strong>7</strong> 条</li></ul>
+<br/>
+<h2>📊 二、总体概况</h2>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>指标</th><th>数值</th></tr></thead><tbody>
+<tr><td>工单总数</td><td>50</td></tr>
+<tr><td>已解决</td><td>42</td></tr>
+<tr><td>未解决</td><td>8</td></tr>
+<tr><td>解决率</td><td>84.0%</td></tr>
+<tr><td>平均满意度</td><td>2.36 / 5.0</td></tr>
+<tr><td>低满意度工单(≤2分)</td><td>27 条 (54.0%)</td></tr>
+</tbody></table>
+<br/>
+<h2>✅ 三、数据质量校验</h2>
+<br/>
+<p>✅ 字段校验通过：所有工单数据完整且类型正确</p>
+<br/>
+<h2>🧩 四、动态字段分析</h2>
+<br/>
+<blockquote style='border-left:4px solid #ccc;padding:0.5em 1em;color:#555;background:#f9f9f9;'>✅ <strong>本次上传工单字段与标准字段（task5_ticket_fields.md）完全一致，无新增字段。</strong></blockquote>
+<blockquote style='border-left:4px solid #ccc;padding:0.5em 1em;color:#555;background:#f9f9f9;'>共检测 50 条工单 × 9 个标准字段，覆盖率与非空率详见下表。</blockquote>
+<br/>
+<br/>
+<h3>4.1 标准字段健康度体检</h3>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>字段名</th><th>声明类型</th><th>覆盖率</th><th>非空率</th><th>实际类型</th><th>类型符合</th></tr></thead><tbody>
+<tr><td>category</td><td>string</td><td>100.0%</td><td>100.0%</td><td>str</td><td>✅</td></tr>
+<tr><td>channel</td><td>string</td><td>100.0%</td><td>100.0%</td><td>str</td><td>✅</td></tr>
+<tr><td>created_at</td><td>string</td><td>100.0%</td><td>100.0%</td><td>str</td><td>✅</td></tr>
+<tr><td>description</td><td>string</td><td>100.0%</td><td>100.0%</td><td>str</td><td>✅</td></tr>
+<tr><td>is_resolved</td><td>boolean</td><td>100.0%</td><td>100.0%</td><td>bool</td><td>✅</td></tr>
+<tr><td>priority</td><td>string</td><td>100.0%</td><td>100.0%</td><td>str</td><td>✅</td></tr>
+<tr><td>resolution_time_hours</td><td>number</td><td>100.0%</td><td>100.0%</td><td>float/int</td><td>✅</td></tr>
+<tr><td>satisfaction</td><td>number</td><td>100.0%</td><td>100.0%</td><td>int</td><td>✅</td></tr>
+<tr><td>ticket_id</td><td>string</td><td>100.0%</td><td>100.0%</td><td>str</td><td>✅</td></tr>
+</tbody></table>
+<br/>
+<ul><li>✅ 所有标准字段覆盖率 100% 且类型完全符合，数据质量优秀。</li></ul>
+<br/>
+<br/>
+<h2>📈 五、分类统计分析</h2>
+<br/>
+<p><img src="charts/分类统计图.png" alt="各分类工单数量与满意度分析" style="max-width:100%;" /></p>
+<p>*图：左轴为工单数量（绿色=已解决，红色=未解决），右轴为平均满意度（橙线）*</p>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>分类</th><th>数量</th><th>占比</th><th>已解决</th><th>未解决</th><th>平均处理时长(h)</th><th>平均满意度</th><th>满意度达标率</th></tr></thead><tbody>
+<tr><td>支付问题</td><td>16</td><td>32.0%</td><td>15</td><td>1</td><td>5.2</td><td>2.25</td><td>45.0%</td></tr>
+<tr><td>退款退货</td><td>13</td><td>26.0%</td><td>8</td><td>5</td><td>30.0</td><td>2.0</td><td>40.0%</td></tr>
+<tr><td>物流查询</td><td>8</td><td>16.0%</td><td>6</td><td>2</td><td>18.7</td><td>2.12</td><td>42.5%</td></tr>
+<tr><td>商品咨询</td><td>5</td><td>10.0%</td><td>5</td><td>0</td><td>0.9</td><td>4.2</td><td>84.0%</td></tr>
+<tr><td>账号问题</td><td>4</td><td>8.0%</td><td>4</td><td>0</td><td>5.0</td><td>3.5</td><td>70.0%</td></tr>
+<tr><td>投诉</td><td>4</td><td>8.0%</td><td>4</td><td>0</td><td>23.0</td><td>1.0</td><td>20.0%</td></tr>
+</tbody></table>
+<br/>
+<h2>📅 五、时序趋势分析</h2>
+<br/>
+<p><strong>数据时间跨度</strong>：2024-06-01 至 2024-06-11（共 11 天）</p>
+<br/>
+<h3>每日工单数量统计</h3>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>日期</th><th>工单总数</th><th>主要分类</th></tr></thead><tbody>
+<tr><td>06-01</td><td>3</td><td>退款退货(1)</td></tr>
+<tr><td>06-02</td><td>3</td><td>退款退货(1)</td></tr>
+<tr><td>06-03</td><td>4</td><td>退款退货(1)</td></tr>
+<tr><td>06-04</td><td>5</td><td>退款退货(2)</td></tr>
+<tr><td>06-05</td><td>4</td><td>支付问题(1)</td></tr>
+<tr><td>06-06</td><td>5</td><td>支付问题(2)</td></tr>
+<tr><td>06-07</td><td>5</td><td>支付问题(2)</td></tr>
+<tr><td>06-08</td><td>5</td><td>支付问题(2)</td></tr>
+<tr><td>06-09</td><td>5</td><td>支付问题(2)</td></tr>
+<tr><td>06-10</td><td>6</td><td>支付问题(2)</td></tr>
+<tr><td>06-11</td><td>5</td><td>支付问题(3)</td></tr>
+</tbody></table>
+<br/>
+<h3>前后半段对比：明显上升的问题分类</h3>
+<br/>
+<blockquote style='border-left:4px solid #ccc;padding:0.5em 1em;color:#555;background:#f9f9f9;'>对比前半段（06-01~06-05）与后半段（06-06~06-11）</blockquote>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>分类</th><th>前半段</th><th>后半段</th><th>增量</th><th>增长率</th></tr></thead><tbody>
+<tr><td>支付问题</td><td>3</td><td>13</td><td>+10</td><td>+333.3%</td></tr>
+<tr><td>投诉</td><td>1</td><td>3</td><td>+2</td><td>+200.0%</td></tr>
+</tbody></table>
+<br/>
+<p>⚠️ <strong>支付问题</strong> 类问题上升最明显：前半段 3 条 → 后半段 13 条（增加 10 条）。建议排查该类问题的根因。</p>
+<br/>
+<p><img src="charts/时序趋势图.png" alt="每日工单数量时序趋势" style="max-width:100%;" /></p>
+<p>*图：每日工单数量时序趋势（按分类堆叠，红色虚线为前后半段分界）*</p>
+<br/>
+<h2>🔁 六、反复出现问题分析</h2>
+<br/>
+<blockquote style='border-left:4px solid #ccc;padding:0.5em 1em;color:#555;background:#f9f9f9;'>由于数据中无客户ID字段，采用文本相似度分析和关键词模式聚类两种策略识别反复出现的问题</blockquote>
+<br/>
+<h3>6.1 高相似度工单对（可能为重复提交）</h3>
+<br/>
+<p>共发现 <strong>4</strong> 对相似度较高的工单（阈值 0.45）：</p>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>工单A</th><th>工单B</th><th>相似度</th><th>描述A</th><th>描述B</th></tr></thead><tbody>
+<tr><td>T008</td><td>T028</td><td>0.51</td><td>付款成功但订单显示未支付</td><td>用支付宝付的钱 显示扣款成功 但订单还是待支付</td></tr>
+<tr><td>T020</td><td>T032</td><td>0.5</td><td>信用卡支付成功了但订单没生成</td><td>银行卡已经扣款了但订单没成功</td></tr>
+<tr><td>T002</td><td>T027</td><td>0.48</td><td>快递三天了没有任何物流更新</td><td>快递信息已经4天没更新了</td></tr>
+<tr><td>T008</td><td>T020</td><td>0.46</td><td>付款成功但订单显示未支付</td><td>信用卡支付成功了但订单没生成</td></tr>
+</tbody></table>
+<br/>
+<h3>6.2 反复出现的问题主题</h3>
+<br/>
+<p><strong>📌 退款未到账</strong>（出现 8 次）</p>
+<ul><li>涉及工单：T004, T007, T014, T026, T031, T039, T041, T047</li></ul>
+<br/>
+<p><strong>📌 物流停滞</strong>（出现 6 次）</p>
+<ul><li>涉及工单：T002, T006, T013, T027, T035, T039</li></ul>
+<br/>
+<p><strong>📌 重复扣款</strong>（出现 5 次）</p>
+<ul><li>涉及工单：T012, T022, T030, T046, T050</li></ul>
+<br/>
+<p><strong>📌 支付成功订单异常</strong>（出现 5 次）</p>
+<ul><li>涉及工单：T008, T020, T028, T032, T035</li></ul>
+<br/>
+<p><strong>📌 客服体验差</strong>（出现 4 次）</p>
+<ul><li>涉及工单：T010, T026, T034, T044</li></ul>
+<br/>
+<p><strong>📌 退货运费争议</strong>（出现 4 次）</p>
+<ul><li>涉及工单：T011, T021, T031, T042</li></ul>
+<br/>
+<h2>⏱️ 七、处理时效分布与 SLA 合规检测</h2>
+<br/>
+<h3>7.1 处理时长区间分布</h3>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>时长区间</th><th>工单数量</th><th>占比</th></tr></thead><tbody>
+<tr><td>0-6h</td><td>20</td><td>47.6%</td></tr>
+<tr><td>6-12h</td><td>9</td><td>21.4%</td></tr>
+<tr><td>12-24h</td><td>4</td><td>9.5%</td></tr>
+<tr><td>24-48h</td><td>5</td><td>11.9%</td></tr>
+<tr><td>48-72h</td><td>2</td><td>4.8%</td></tr>
+<tr><td>&gt;72h</td><td>2</td><td>4.8%</td></tr>
+</tbody></table>
+<br/>
+<p><strong>SLA 标准</strong>：高优先级 ≤ 24h | 中优先级 ≤ 48h | 低优先级 ≤ 72h</p>
+<br/>
+<h3>7.2 SLA 违规工单（共 9 条）</h3>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>工单ID</th><th>分类</th><th>优先级</th><th>SLA标准</th><th>实际时长</th><th>超出</th><th>状态</th></tr></thead><tbody>
+<tr><td>T031</td><td>退款退货</td><td>高</td><td>24h</td><td>120h</td><td>+96h (400%)</td><td>处理中超时</td></tr>
+<tr><td>T007</td><td>退款退货</td><td>高</td><td>24h</td><td>96h</td><td>+72h (300%)</td><td>已解决超时</td></tr>
+<tr><td>T047</td><td>退款退货</td><td>高</td><td>24h</td><td>96h</td><td>+72h (300%)</td><td>处理中超时</td></tr>
+<tr><td>T001</td><td>退款退货</td><td>高</td><td>24h</td><td>72h</td><td>+48h (200%)</td><td>已解决超时</td></tr>
+<tr><td>T042</td><td>退款退货</td><td>高</td><td>24h</td><td>72h</td><td>+48h (200%)</td><td>处理中超时</td></tr>
+<tr><td>T006</td><td>物流查询</td><td>高</td><td>24h</td><td>48h</td><td>+24h (100%)</td><td>已解决超时</td></tr>
+<tr><td>T024</td><td>投诉</td><td>高</td><td>24h</td><td>48h</td><td>+24h (100%)</td><td>已解决超时</td></tr>
+<tr><td>T019</td><td>物流查询</td><td>高</td><td>24h</td><td>36h</td><td>+12h (50%)</td><td>处理中超时</td></tr>
+<tr><td>T039</td><td>退款退货</td><td>高</td><td>24h</td><td>36h</td><td>+12h (50%)</td><td>处理中超时</td></tr>
+</tbody></table>
+<br/>
+<h3>7.3 优先级执行效果验证</h3>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>优先级</th><th>SLA标准</th><th>总数</th><th>已解决</th><th>未解决</th><th>平均处理时长</th><th>是否达标</th></tr></thead><tbody>
+<tr><td>高</td><td>24h</td><td>31</td><td>24</td><td>7</td><td>18.3h</td><td>✅</td></tr>
+<tr><td>中</td><td>48h</td><td>13</td><td>12</td><td>1</td><td>8.2h</td><td>✅</td></tr>
+<tr><td>低</td><td>72h</td><td>6</td><td>6</td><td>0</td><td>1.4h</td><td>✅</td></tr>
+</tbody></table>
+<br/>
+<p><img src="charts/优先级时长热力图.png" alt="优先级×处理时长交叉热力图" style="max-width:100%;" /></p>
+<p>*图：不同优先级工单在各时长区间的分布密度，红色越深表示工单越密集*</p>
+<br/>
+<p><img src="charts/处理时效分布图.png" alt="处理时效分布图" style="max-width:100%;" /></p>
+<p>*上：处理时长区间分布直方图；下：各分类处理时长箱线图*</p>
+<br/>
+<h2>🚨 八、异常检测汇总</h2>
+<br/>
+<p><strong>检测到异常信号：共 15 条</strong>（高危 12 条 / 中危 3 条）</p>
+<br/>
+<h3>🔴 处理超时异常</h3>
+<br/>
+<ul><li><strong>工单 T001（退款退货）高优先级，处理时长 72h，超 SLA 标准 24h（超出 200%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：72h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<ul><li><strong>工单 T006（物流查询）高优先级，处理时长 48h，超 SLA 标准 24h（超出 100%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：48h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<ul><li><strong>工单 T007（退款退货）高优先级，处理时长 96h，超 SLA 标准 24h（超出 300%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：96h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<ul><li><strong>工单 T024（投诉）高优先级，处理时长 48h，超 SLA 标准 24h（超出 100%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：48h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<ul><li><strong>工单 T031（退款退货）高优先级，处理时长 120h，超 SLA 标准 24h（超出 400%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：120h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<ul><li><strong>工单 T042（退款退货）高优先级，处理时长 72h，超 SLA 标准 24h（超出 200%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：72h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<ul><li><strong>工单 T047（退款退货）高优先级，处理时长 96h，超 SLA 标准 24h（超出 300%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：96h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<h3>🔴 满意度异常异常</h3>
+<br/>
+<ul><li><strong>分类「投诉」满意度 1.0/5.0，显著低于整体平均 2.36/5.0</strong></li><li>判断依据：样本量：4 条工单；低满意度(≤2分)占比：100%</li><li>建议：复盘该类问题的处理流程，分析客户不满根因</li></ul>
+<br/>
+<h3>🔴 优先级执行异常异常</h3>
+<br/>
+<ul><li><strong>高优先级平均处理时长 18.3h，反而长于低优先级 1.4h</strong></li><li>判断依据：高优先级样本 24 条；低优先级样本 6 条</li><li>建议：检查优先级调度机制是否生效，高优先级工单应被优先处理</li></ul>
+<br/>
+<h3>🔴 趋势异常异常</h3>
+<br/>
+<ul><li><strong>分类「支付问题」后半段工单增长 333.3%（3→13）</strong></li><li>判断依据：前半段 vs 后半段工单数量对比；增长 10 条</li><li>建议：排查该类问题增长的根因，是否为系统性问题</li></ul>
+<br/>
+<ul><li><strong>分类「投诉」后半段工单增长 200.0%（1→3）</strong></li><li>判断依据：前半段 vs 后半段工单数量对比；增长 2 条</li><li>建议：排查该类问题增长的根因，是否为系统性问题</li></ul>
+<br/>
+<h3>🔴 高频重复问题异常</h3>
+<br/>
+<ul><li><strong>问题主题「退款未到账」被反复提及 8 次</strong></li><li>判断依据：涉及工单：T004, T007, T014, T026, T031...</li><li>建议：从产品或系统层面根除此类问题，避免重复工单</li></ul>
+<br/>
+<h3>🟡 处理超时异常</h3>
+<br/>
+<ul><li><strong>工单 T019（物流查询）高优先级，处理时长 36h，超 SLA 标准 24h（超出 50%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：36h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<ul><li><strong>工单 T039（退款退货）高优先级，处理时长 36h，超 SLA 标准 24h（超出 50%）</strong></li><li>判断依据：SLA 标准：高优先级应在 24h 内处理；实际：36h</li><li>建议：立即跟进，排查卡点原因</li></ul>
+<br/>
+<h3>🟡 满意度异常异常</h3>
+<br/>
+<ul><li><strong>分类「退款退货」满意度 2.0/5.0，显著低于整体平均 2.36/5.0</strong></li><li>判断依据：样本量：13 条工单；低满意度(≤2分)占比：62%</li><li>建议：复盘该类问题的处理流程，分析客户不满根因</li></ul>
+<br/>
+<h2>📐 九、分析维度说明</h2>
+<br/>
+<p>本报告从以下多个维度对工单数据进行分析，各维度对管理决策的价值如下：</p>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>维度</th><th>分析内容</th><th>决策价值</th></tr></thead><tbody>
+<tr><td><strong>时间趋势</strong></td><td>每日工单数量变化、前后半段对比</td><td>发现工单量激增的时间点，预判工作量</td></tr>
+<tr><td><strong>类型分布</strong></td><td>各分类工单占比、解决率、满意度</td><td>识别高风险问题领域，合理分配资源</td></tr>
+<tr><td><strong>严重程度</strong></td><td>优先级分布、SLA合规、处理超时</td><td>确保重要问题优先处理，监控服务质量</td></tr>
+<tr><td><strong>时效分布</strong></td><td>处理时长区间、箱线图统计</td><td>评估团队处理效率，识别效率瓶颈</td></tr>
+<tr><td><strong>关联关系</strong></td><td>相似工单、重复问题主题</td><td>发现系统性根因，减少重复工单</td></tr>
+<tr><td><strong>异常信号</strong></td><td>超时/满意度/趋势异常检测</td><td>主动发现潜在风险，防患于未然</td></tr>
+</tbody></table>
+<br/>
+<h2>💡 十、关键洞察与建议</h2>
+<br/>
+<ol><li><strong>待处理工单紧急</strong>：当前有 8 条未解决工单，其中 3 条超过 72 小时未处理，建议优先跟进。</li><li><strong>退款退货</strong> 类问题未解决工单最多（5 条），需加强该类问题的处理能力。</li><li><strong>投诉</strong> 类满意度最低（1.0/5.0），建议重点优化服务流程。</li><li><strong>整体满意度偏低</strong>：有 27 条工单给出了 1-2 分评价（占比 54.0%），客户体验亟需改善。</li><li><strong>趋势预警</strong>：支付问题 类问题在后半周期明显上升（增加 10 条），建议排查根因防止持续恶化。</li><li><strong>疑似重复提交</strong>：发现 4 对高相似度工单，可能存在客户重复提交，建议合并处理并主动联系客户。</li><li><strong>高频问题主题</strong>：「退款未到账」被反复提及 8 次，建议从系统层面根除此类问题。</li><li><strong>SLA 合规风险</strong>：共 9 条工单超出 SLA 标准，其中最长超出 96h（工单 T031），建议关注。</li><li><strong>异常信号汇总</strong>：检测到 15 条异常（高危 12 条），请参见第八节详细列表。</li></ol>
+<br/>
+<h2>🧭 附录：多 Agent 质量审查日志</h2>
+<br/>
+<p>下表汇总了 SupervisorA（数据阶段）、SupervisorB（分析阶段）、SupervisorC（报告阶段）的检查记录。</p>
+<br/>
+<table border='1' cellpadding='6' cellspacing='0' style='border-collapse:collapse;'>
+<thead><tr><th>检查点</th><th>时间</th><th>结论</th><th>警告</th></tr></thead><tbody>
+<tr><td>SupervisorA (数据阶段)</td><td>2026-08-01 09:08:30</td><td>通过</td><td>无</td></tr>
+<tr><td>SupervisorB (分析阶段)</td><td>2026-08-01 09:08:30</td><td>通过</td><td>无</td></tr>
+</tbody></table>
+<br/>
+<p>| SupervisorC (报告阶段) | 2026-08-01 09:08:31 | 通过（已完成最终审查） | 无 |</p></body></html>

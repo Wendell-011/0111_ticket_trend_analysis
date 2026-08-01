@@ -1,0 +1,20 @@
+[project]
+name = "ticket_analyzer_agent"
+version = "0.2.0"
+description = "LangGraph-based ticket analysis agent with Web UI"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.0.20",
+    "langchain-core>=0.2.0",
+    "langchain-community>=0.2.0",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "flask>=3.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = false
